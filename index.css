@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --color-ink: 14 14 16;
+  --color-ink-800: 22 22 26;
+  --color-ink-700: 29 29 35;
+  --color-ink-600: 38 38 46;
+  --color-cream: 245 242 235;
+  --color-cream-dim: 185 180 167;
+  --color-cream-faint: 139 135 124;
+  --color-gold: 200 164 93;
+  --color-gold-light: 221 190 127;
+  --color-gold-dark: 158 127 65;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-cream font-sans antialiased;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.theme-light {
+  --color-ink: 247 245 240;
+  --color-ink-800: 255 254 250;
+  --color-ink-700: 239 236 229;
+  --color-ink-600: 228 224 215;
+  --color-cream: 28 28 27;
+  --color-cream-dim: 84 81 74;
+  --color-cream-faint: 119 114 103;
+  --color-gold: 163 126 52;
+  --color-gold-light: 185 148 70;
+  --color-gold-dark: 126 94 31;
+  color-scheme: light;
+}
+
+.theme-dark {
+  color-scheme: dark;
+}
+
+::selection {
+  @apply bg-gold text-ink;
+}
+
+.theme-light .border-white\/10,
+.theme-light .border-white\/5,
+.theme-light .border-white\/15 {
+  border-color: rgb(var(--color-cream) / 0.12);
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}

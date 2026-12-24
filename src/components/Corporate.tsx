@@ -4,8 +4,9 @@ import { useReveal } from '@/hooks/useReveal';
 import type { OrchestraSection } from '@/lib/supabase';
 
 const HALL_IMG = '/ffef.jpeg';
-const REHEARSAL_IMG = '/tyd.jpeg';
 const POSTER_IMG = '/afis.jpeg';
+const CONDUCTOR_IMG = '/portre.jpeg';
+const PAST_POSTER_IMG = '/afisgecmis.jpeg';
 
 export function Corporate({ sections, loading }: { sections: OrchestraSection[]; loading: boolean }) {
   const [active, setActive] = useState(0);
@@ -47,30 +48,74 @@ export function Corporate({ sections, loading }: { sections: OrchestraSection[];
           </div>
 
           <div ref={conductor.ref} className={`transition-all duration-700 delay-100 ${conductor.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-            <div className="relative overflow-hidden mb-8">
-              <img src={REHEARSAL_IMG} alt="Orkestra provası" className="w-full aspect-[16/9] object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-800/80 to-transparent" />
-            </div>
-            <h3 className="font-serif text-2xl text-gold">Kurucular</h3>
-            <div className="text-cream-dim leading-relaxed mt-4 space-y-4">
-              <p>
-                Ayvalık Filarmoni Orkestrası (AYFO), Ayvalık’ın kültür-sanat hayatına
-                kalıcı bir katkı sunma hedefiyle kuruldu. Orkestra, seçkin repertuvarı
-                ve farklı disiplinlerle kurduğu iş birlikleriyle dinleyicileriyle buluşuyor.
-              </p>
-              <ul className="border-l border-gold/40 pl-5 space-y-2 text-cream">
-                <li>Çağrı Çalışır</li>
-                <li>Fazıl Hakan Gürkan</li>
-                <li>Ahmet Kahyaoğlu</li>
-              </ul>
+            <h3 className="font-serif text-2xl text-gold">Orkestra Şefi</h3>
+            <div className="mt-4 space-y-5">
+              <img
+                src={CONDUCTOR_IMG}
+                alt="Orkestra şefi Çağrı Çalışır"
+                className="w-full aspect-[4/3] object-cover object-top"
+              />
+              <div className="text-cream-dim leading-relaxed space-y-4">
+                <h4 className="font-serif text-3xl text-cream">Çağrı Çalışır</h4>
+                <p>
+                  Müzik hayatına 2001 yılında Malatya Güzel Sanatlar Lisesi’nde başlayan
+                  Çağrı Çalışır, 2009 yılında Selçuk Üniversitesi Müzik Öğretmenliği
+                  bölümünden mezun oldu.
+                </p>
+                <p>
+                  Keman alanındaki çalışmalarını Alexander Markov, Cihat Aşkın, Sevil
+                  Ulucan, Toğrul Ganiyev ve Erkin Onay gibi sanatçılarla katıldığı
+                  masterclass eğitimleriyle sürdürdü. Zeytin Çekirdekleri projesi
+                  kapsamında öğrencilerle çalışmanın yanı sıra, yurt içi ve yurt dışında
+                  çeşitli konserlerde orkestralar yönetti.
+                </p>
+                <p>
+                  2024 yılından beri İzmir Devlet Opera ve Balesi orkestra şefi Tulio
+                  Gagliardo ile şeflik çalışmalarına devam eden Çalışır; Elhamra
+                  sahnesinde, çeşitli gençlik ve çocuk orkestralarıyla konserler verdi.
+                  Uludağ Üniversitesi Müzik Öğretmenliği bölümünde tezli yüksek lisans
+                  eğitimini tamamladı ve ulusal ve uluslararası dergilerde üç makalesi
+                  yayımlandı.
+                </p>
+                <p>
+                  Halen Ayvalık Sebahat-Cihan Şişman Güzel Sanatlar Lisesi’nde keman
+                  öğretmeni ve orkestra şefi olarak görev yapan Çağrı Çalışır, Ayvalık
+                  Filarmoni Orkestrası’nın sanat yönetimini ve şefliğini sürdürmektedir.
+                </p>
+              </div>
             </div>
           </div>
         </div>
 
+        <PastConcertPosters />
         <Roster sections={sections} loading={loading} active={active} onActive={setActive} current={current} />
         <SeasonBooklet />
       </div>
     </section>
+  );
+}
+
+function PastConcertPosters() {
+  const { ref, visible } = useReveal<HTMLDivElement>();
+
+  return (
+    <div
+      ref={ref}
+      className={`mt-20 border-t border-white/10 pt-14 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+    >
+      <p className="text-gold text-xs tracking-[0.3em] uppercase">Arşiv</p>
+      <h3 className="font-serif text-3xl sm:text-4xl mt-4">Geçmiş Konser Afişleri</h3>
+      <p className="text-cream-dim mt-3 max-w-xl leading-relaxed">
+        Ayvalık Filarmoni Orkestrası’nın geçmiş konserlerinden bir seçki.
+      </p>
+      <div className="mt-8 max-w-md border border-white/10 bg-ink-700/60 p-3">
+        <img
+          src={PAST_POSTER_IMG}
+          alt="Ayvalık Filarmoni Orkestrası geçmiş konser afişi"
+          className="w-full"
+        />
+      </div>
+    </div>
   );
 }
 

@@ -18,7 +18,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />
 
       <div className="absolute right-6 xl:right-16 bottom-20 hidden lg:block w-56 xl:w-64 rotate-2 shadow-2xl shadow-black/50 transition-transform duration-700 hover:rotate-0 hover:scale-[1.02]">
-        <img src="/afis.jpeg" alt="Ayvalık Filarmoni Orkestrası Sezon Açılışı Yeni Yıl Konseri afişi" className="w-full border border-white/20" />
+        <img src="/afis.jpeg" alt="Ayvalık Filarmoni Orkestrası Yeni Yıl Konseri afişi" className="w-full border border-white/20" />
       </div>
 
       <div
@@ -29,7 +29,8 @@ export function Hero() {
           2026–2027 Konser Sezonu
         </p>
         <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.1] mt-5 max-w-3xl">
-          Ayvalık Filarmoni Orkestrası Sezon Açılışı Yeni Yıl Konseri
+          Ayvalık Filarmoni Orkestrası
+          <span className="block text-gold-light text-3xl sm:text-5xl lg:text-6xl mt-3">Yeni Yıl Konseri Hoşgeldin 2027</span>
         </h1>
         <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm sm:text-base text-cream-dim">
           <span className="flex items-center gap-2"><Calendar size={16} className="text-gold" />{formatDateLong('2026-07-01')}</span>
@@ -37,8 +38,7 @@ export function Hero() {
           <span className="flex items-center gap-2"><MapPin size={16} className="text-gold" />Kırlangıç AVM Rauf Denktaş Kültür Merkezi</span>
         </div>
         <p className="text-cream-dim mt-5 max-w-xl leading-relaxed">
-          Şefler Ahmet Kahyaoğlu ve Çağrı Çalışır yönetiminde, klasik müziğin seçkin
-          eserleri ve hafızalarda yer eden ezgiler seslendiriliyor.
+          Klasik müziğin seçkin eserleri ve hafızalarda yer eden ezgiler, Ayvalık Filarmoni Orkestrası yorumuyla seslendiriliyor.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-9">
           <a

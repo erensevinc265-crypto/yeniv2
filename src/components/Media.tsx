@@ -9,7 +9,7 @@ interface MediaItem {
 }
 
 const ITEMS: MediaItem[] = [
-  { type: 'photo', src: '/afis.jpeg', title: 'Sezon açılışı — Yeni Yıl Konseri afişi' },
+  { type: 'photo', src: '/afis.jpeg', title: 'Yeni Yıl Konseri Hoşgeldin 2027 afişi' },
   { type: 'photo', src: '/ffef.jpeg', title: 'Ayvalık Filarmoni Orkestrası sahnede' },
   { type: 'photo', src: '/sdf.jpeg', title: 'Orkestra provası' },
   { type: 'photo', src: '/tyd.jpeg', title: 'Sahne arkasından bir an' },
